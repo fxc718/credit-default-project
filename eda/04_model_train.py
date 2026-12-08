@@ -63,6 +63,12 @@ if __name__ == "__main__":
     print(f"训练集: {X_train.shape}, 测试集: {X_test.shape}")
     print(f"训练集违约率: {y_train.mean():.4f}, 测试集违约率: {y_test.mean():.4f}")
 
+    # 类别不平衡：负样本(好) / 正样本(坏)，XGBoost 用 scale_pos_weight 对齐
+    pos = int(y_train.sum())
+    neg = int(len(y_train) - pos)
+    scale_pos_weight = neg / max(pos, 1)
+    print(f"正样本(违约): {pos}, 负样本: {neg}, scale_pos_weight = {scale_pos_weight:.4f}")
+
     results = []
 
     # =====================================================
@@ -93,6 +99,7 @@ if __name__ == "__main__":
         n_estimators=100,
         max_depth=4,
         learning_rate=0.1,
+        scale_pos_weight=scale_pos_weight,  # 处理样本不平衡
         random_state=42,
         eval_metric="logloss"
     )

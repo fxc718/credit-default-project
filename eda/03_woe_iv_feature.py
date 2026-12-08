@@ -170,9 +170,18 @@ if __name__ == "__main__":
     iv_df.to_csv("../output/iv_result.csv", index=False)
     print("\nIV结果已保存到 output/iv_result.csv")
 
-    # 5. 保存 WOE 编码后的数据集 (剔除原始特征，保留 WOE 特征和 target)
-    # 供 04_model_train.py
-    woe_columns = [f + "_WOE" for f in feature_list]
+    # 5. 按 IV 阈值筛选入模特征（IV 越小区分能力越弱，弱特征不参与建模）
+    IV_MIN = 0.02
+    selected_features = [f for f in feature_list if iv_summary.get(f, 0) > IV_MIN]
+    dropped_features = [f for f in feature_list if f not in selected_features]
+    print(f"\n===== IV 筛选（阈值 IV > {IV_MIN}）=====")
+    print(f"入选 {len(selected_features)} 个特征: {selected_features}")
+    print(f"剔除 {len(dropped_features)} 个特征: {dropped_features}")
+    if not selected_features:
+        raise SystemExit("没有特征通过 IV 阈值，请检查分箱或降低 IV_MIN")
+
+    # 6. 保存 WOE 编码后的数据集（只保留入选特征，供 04_model_train.py）
+    woe_columns = [f + "_WOE" for f in selected_features]
     train_final = df_train[woe_columns + [target]]
     test_final = df_test[woe_columns + [target]]
 
@@ -180,8 +189,9 @@ if __name__ == "__main__":
     test_final.to_csv("../data/test_woe.csv", index=False)
     print("训练集和测试集的 WOE 编码文件已保存到 data/ 目录")
 
-    # 6. 保存分箱边界和 WOE 映射字典，供 predict.py 线上预测使用
+    # 7. 保存分箱边界、WOE 映射字典、入选特征列表，供 predict.py 线上预测使用
     joblib.dump(feature_woe_mappings, "../models/woe_mappings.pkl")
     joblib.dump(feature_bins, "../models/feature_bins.pkl")
-    print("WOE映射字典和分箱边界已保存到 models/ 目录")
+    joblib.dump(selected_features, "../models/selected_features.pkl")
+    print("WOE映射字典、分箱边界、入选特征列表已保存到 models/ 目录")
 

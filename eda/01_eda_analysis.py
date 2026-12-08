@@ -28,7 +28,9 @@ plt.rcParams['font.sans-serif'] = ['SimHei']
 plt.rcParams['axes.unicode_minus'] = False
 
 # 读取训练数据集
-df = pd.read_csv("data/cs-training.csv")
+# 统一约定：所有脚本在 eda/ 目录下运行，数据放项目根目录 data/
+os.makedirs("../output", exist_ok=True)
+df = pd.read_csv("../data/cs-training.csv")
 
 # ========== 1.基础信息查看 ==========
 print("数据集形状：", df.shape)
@@ -82,7 +84,7 @@ plt.figure(figsize=(6,4))
 label_counts.plot(kind="bar")
 plt.title("标签分布（1=严重违约）")
 plt.ylabel("样本数量")
-plt.savefig("output/label_dist.png", dpi=300, bbox_inches="tight")
+plt.savefig("../output/label_dist.png", dpi=300, bbox_inches="tight")
 plt.show()
 
 # ==========5.相关性热力图 ==========
@@ -93,6 +95,6 @@ plt.colorbar(im)
 plt.xticks(range(len(corr.columns)), corr.columns, rotation=90, fontsize=8)
 plt.yticks(range(len(corr.columns)), corr.columns, fontsize=8)
 plt.title("特征相关性热力图")
-plt.savefig("output/corr_heatmap.png", dpi=300, bbox_inches="tight")
+plt.savefig("../output/corr_heatmap.png", dpi=300, bbox_inches="tight")
 plt.show()
 

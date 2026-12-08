@@ -124,10 +124,11 @@ if __name__ == "__main__":
     prob_lr = lr_model.predict_proba(X_predict)[:, 1]
     prob_xgb = xgb_model.predict_proba(X_predict)[:, 1]
 
-    # 9. 使用最佳阈值（来自 05 评估结果）
-    # 逻辑回归的最佳阈值是 0.4580（来自你的 05 输出）
-    LR_BEST_THRESHOLD = 0.4580
-    XGB_BEST_THRESHOLD = 0.0627
+    # 9. 使用最佳阈值（来自 05 评估输出）
+    # ⚠️ 注意：阈值随数据/特征/类别权重变化，重跑 03-05 后请同步更新这里
+    # 本次重跑（IV>0.02 筛选 + scale_pos_weight）结果：LR 0.4492 / XGBoost 0.4920
+    LR_BEST_THRESHOLD = 0.4492
+    XGB_BEST_THRESHOLD = 0.4920
 
     label_lr = (prob_lr >= LR_BEST_THRESHOLD).astype(int)
     label_xgb = (prob_xgb >= XGB_BEST_THRESHOLD).astype(int)

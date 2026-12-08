@@ -77,6 +77,9 @@ models/*.model
 output/*
 !output/.gitkeep
 !output/README.md
+# 保留关键评估图表作为项目证据（ROC/KS、分数分布、阈值权衡）
+!output/charts/
+!output/charts/*.png
 
 # ============================================
 # 日志与临时文件
@@ -101,3 +104,6 @@ logs/
 # ============================================
 Thumbs.db
 Desktop.ini
+# 保留关键结果表作为证据
+!output/model_comparison.csv
+!output/iv_result.csv
