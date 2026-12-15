@@ -107,3 +107,4 @@ Desktop.ini
 # 保留关键结果表作为证据
 !output/model_comparison.csv
 !output/iv_result.csv
+!output/business_metrics.csv
